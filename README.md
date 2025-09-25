@@ -28,6 +28,20 @@ df = shotdata.get_game_shot_data(season, game_code)
 
 See also the `notebooks/get-season-stats.ipynb` notebook for examples.
 
+## DuckDB export
+
+Use the [`scripts/populate_duckdb.py`](scripts/populate_duckdb.py) helper to
+ingest a season range into a DuckDB database for analytics workflows:
+
+```bash
+python scripts/populate_duckdb.py --start-season 2016 --end-season 2023 --overwrite
+```
+
+The script writes normalised tables (shared keys such as `season`,
+`game_code`, `team_code` and `player_id`) so datasets can be joined without
+extra cleanup. See [`docs/duckdb_schema.md`](docs/duckdb_schema.md) for an
+entity-relationship overview.
+
 ## Documentation
 
 ### Euroleague Data class
